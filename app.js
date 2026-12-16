@@ -1,15 +1,15 @@
-// Console des licences Unlag : application d'une page, sans dépendance.
+// Console des licences ClutchX : application d'une page, sans dépendance.
 // Connexion par l'API REST de Supabase Auth (mot de passe puis code TOTP), session gardée dans
 // sessionStorage (effacée à la fermeture de l'onglet). Toutes les données passent par la fonction
 // Edge « console », qui vérifie le compte staff à chaque appel et écrit chaque action au journal.
 "use strict";
 (() => {
-  const CFG = window.UNLAG_CONSOLE;
+  const CFG = window.CLUTCHX_CONSOLE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
-  const CLE_SESSION = "unlag-console-session";
+  const CLE_SESSION = "clutchx-console-session";
 
   // ── Libellés ──────────────────────────────────────────────────────────────
   const RESULTATS = {
@@ -23,7 +23,7 @@
     renvoyer_cle: "Clé renvoyée par e-mail", lancer_tache: "Tâche lancée", refus_acces: "Accès refusé",
     staff_ajoute: "Compte staff ajouté",
   };
-  const SERVICES = { licence: "Serveur de licences", site: "Site Unlag", achat: "Lien d'achat Polar", release: "Dernière version publiée" };
+  const SERVICES = { licence: "Serveur de licences", site: "Site ClutchX", achat: "Lien d'achat Polar", release: "Dernière version publiée" };
   const TACHES = { surveillance: "Surveillance du service", sync: "Synchronisation Polar", controle: "Contrôle des ventes", relances: "Relances par e-mail", rapport: "Rapport hebdomadaire" };
   const STATUTS = {
     "active": "ok", "révoquée": "al", "remboursée": "am", "sans clé": "al", "refusée par Polar": "am",
@@ -190,7 +190,7 @@
       }
       // Inscriptions abandonnées : on les retire avant d'en créer une nouvelle.
       for (const f of totp) await auth(`factors/${f.id}`, { methode: "DELETE", jeton }).catch(() => {});
-      const e = await auth("factors", { jeton, corps: { factor_type: "totp", friendly_name: `Console Unlag ${new Date().toISOString().slice(0, 16)}`, issuer: "Unlag" } });
+      const e = await auth("factors", { jeton, corps: { factor_type: "totp", friendly_name: `Console ClutchX ${new Date().toISOString().slice(0, 16)}`, issuer: "ClutchX" } });
       facteurEnCours = e.id;
       $("#i-qr").src = e.totp.qr_code;
       $("#i-secret").textContent = e.totp.secret;
@@ -366,7 +366,7 @@
       ${entete("Licences", "Cherche par e-mail, clé de licence, commande Polar ou empreinte de clé.")}
       <form class="recherche" id="f-recherche" role="search">
         <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" autocomplete="off" spellcheck="false" placeholder="jean@exemple.fr, UNLAG-…, identifiant de commande, empreinte" aria-label="Recherche">
+        <input id="q" autocomplete="off" spellcheck="false" placeholder="jean@exemple.fr, CLUTCHX-…, identifiant de commande, empreinte" aria-label="Recherche">
         <button class="btn pri pt" type="submit">Chercher</button>
       </form>
       <section class="c" id="resultats" hidden></section>

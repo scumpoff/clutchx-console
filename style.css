@@ -1,5 +1,6 @@
-/* Console des licences Unlag : mêmes repères que design/maquettes-rouge/ (fond noir mat, cartes,
-   un seul accent rouge pour les actions et la sélection ; rouge d'alerte et ambre « à surveiller »). */
+/* Console des licences ClutchX : mêmes repères que design/maquettes-rouge/ (fond noir mat, cartes,
+   rouge réservé au X du logotype, aux boutons d'action principaux et à l'élément actif du menu ;
+   le reste en blanc et gris ; rouge d'alerte et ambre « à surveiller » pour les états). */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0E0E0E;--s1:#161616;--s2:#1E1E1E;--s3:#272727;--ln:rgba(255,255,255,.06);--ink:#F6F6F1;--ink2:#A9A9A2;--ink3:#76766F;
 --l:#FF1438;--on:#1D1D1D;--al:#FF5A4E;--am:#F2B33D;
@@ -9,7 +10,7 @@ html,body{background:var(--bg);color:var(--ink);font:13px/1.45 var(--f);-webkit-
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
-:focus-visible{outline:2px solid var(--l);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .noscript{padding:40px;text-align:center;color:var(--ink2)}
 
 .row{display:flex;align-items:center;gap:10px}.col{display:flex;flex-direction:column}.gap{gap:14px}.sp{flex:1}.fin{justify-content:flex-end}
@@ -21,7 +22,6 @@ button{cursor:pointer;background:none;border:0}
 /* Marque */
 .marque{display:flex;align-items:center;gap:10px;font:600 14px var(--f)}
 .marque em{font-style:normal;color:var(--ink3);font-weight:500;font-size:12.5px}
-.logo{width:26px;height:26px;border-radius:8px;flex:none;background:var(--l) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2026h14l22%2024-22%2024H50l22-24z%22%20fill%3D%22%231D1D1D%22/%3E%3Cpath%20d%3D%22M22%2026h14l22%2024-22%2024H22l22-24z%22%20fill%3D%22%231D1D1D%22/%3E%3C/svg%3E") center/80% no-repeat}
 
 /* Cartes et boutons */
 .c{background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.045),rgba(255,255,255,0) 55%),var(--s1);border:1px solid rgba(255,255,255,.05);border-radius:24px;padding:20px 22px;position:relative;min-width:0}
@@ -40,18 +40,18 @@ button{cursor:pointer;background:none;border:0}
 .chip{height:24px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--f);background:var(--s3);color:var(--ink2);white-space:nowrap}
 .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
 .chip.ok{color:var(--ink)}.chip.al{background:rgba(255,90,78,.12);color:var(--al)}.chip.am{background:rgba(242,179,61,.12);color:var(--am)}
-.chip.sel{background:var(--l);color:var(--on)}
+.chip.sel{background:var(--ink);color:var(--on)}
 .chip.nu::before{display:none}
 
 /* Champs */
 .champ{display:flex;flex-direction:column;gap:6px;color:var(--ink2);font-size:12.5px}
 .champ input,.champ textarea{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;color:var(--ink);font-size:13.5px;resize:vertical}
-.champ input:focus,.champ textarea:focus{border-color:rgba(255,20,56,.6);outline:none}
+.champ input:focus,.champ textarea:focus{border-color:var(--ink2);outline:none}
 .case{display:flex;align-items:center;gap:8px;color:var(--ink2)}
-.case input{accent-color:var(--l)}
+.case input{accent-color:var(--ink)}
 .recherche{display:flex;gap:8px;align-items:center;height:44px;border-radius:999px;background:var(--s1);border:1px solid var(--ln);padding:0 6px 0 16px}
 .recherche input{flex:1;background:none;border:0;outline:none;font-size:13.5px;color:var(--ink);min-width:0}
-.recherche:focus-within{border-color:rgba(255,20,56,.5)}
+.recherche:focus-within{border-color:var(--ink2)}
 .msg{padding:10px 14px;border-radius:14px;background:rgba(255,90,78,.1);color:var(--al);font-size:12.5px}
 .msg.info{background:var(--s2);color:var(--ink2)}
 
@@ -87,11 +87,11 @@ button{cursor:pointer;background:none;border:0}
 /* Barres */
 .seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;background:var(--bg);border:1px solid var(--ln)}
 .seg button{padding:6px 14px;border-radius:999px;color:var(--ink2);font-size:12.5px}
-.seg button.on{background:var(--l);color:var(--on);font-weight:600}
+.seg button.on{background:var(--ink);color:var(--on);font-weight:600}
 .barres{display:flex;gap:4px;align-items:flex-end;height:170px;padding-top:24px}
 .barres .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0;position:relative}
 .barres .b i{display:block;width:100%;max-width:22px;border-radius:999px;background:#2E2E2E;min-height:3px}
-.barres .b.v i{background:var(--l)}
+.barres .b.v i{background:var(--ink)}
 .barres .b span{font-size:10px;color:var(--ink3);white-space:nowrap}
 .barres .b em{position:absolute;top:0;font-style:normal;font-size:10.5px;color:var(--ink2)}
 
@@ -124,3 +124,7 @@ td b{color:var(--ink);font-weight:500}
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
 @media (max-width:760px){.win{grid-template-columns:1fr}.side{position:static;height:auto}.nav{flex-direction:row;flex-wrap:wrap}.it .tx{display:none}.ct{padding:16px}.g2e,.g4{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.ligne.clic,.btn,.it{transition:background .15s,color .15s,filter .15s}}
+/* logotype : généré par design/logo-clutchx/generer.py */
+.logotype{display:inline-flex;align-items:baseline;gap:0.1071em;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-weight:800;font-size:16px;color:#F2F2F2;white-space:nowrap}
+.logotype .lx{display:inline-block;height:0.62em;width:0.7971em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20405%20315%22%3E%3Cpath%20d%3D%22M0%2C0%20L135%2C0%20L203%2C78%20L68%2C78%20Z%20M68%2C236%20L203%2C236%20L135%2C315%20L0%2C315%20Z%20M270%2C0%20L405%2C0%20L270%2C158%20L405%2C315%20L270%2C315%20L135%2C158%20Z%22%20fill%3D%22%23FF1438%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+/* fin du logotype */
