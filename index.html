@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://vubhxcowcnqenkunxzdv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Console Unlag</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2228%22%20fill%3D%22%23FF1438%22/%3E%3Cpath%20d%3D%22M50%2026h14l22%2024-22%2024H50l22-24z%22%20fill%3D%22%231D1D1D%22/%3E%3Cpath%20d%3D%22M22%2026h14l22%2024-22%2024H22l22-24z%22%20fill%3D%22%231D1D1D%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p class="noscript">La console a besoin de JavaScript.</p></noscript>
+
+<!-- Connexion -->
+<main id="ecran-connexion" class="auth" hidden>
+  <section class="c auth-carte">
+    <div class="marque"><span class="logo" aria-hidden="true"></span><b>Unlag</b><em>Console des licences</em></div>
+
+    <form id="f-connexion" class="col gap" autocomplete="on" novalidate>
+      <h1 class="h1">Connexion du staff</h1>
+      <label class="champ"><span>Adresse e-mail</span><input id="c-email" type="email" autocomplete="username" required></label>
+      <label class="champ"><span>Mot de passe</span><input id="c-mdp" type="password" autocomplete="current-password" required></label>
+      <button class="btn pri" type="submit">Se connecter</button>
+    </form>
+
+    <form id="f-mfa" class="col gap" hidden novalidate>
+      <h1 class="h1">Double authentification</h1>
+      <p class="mut">Saisis le code à 6 chiffres de ton application d'authentification.</p>
+      <label class="champ"><span>Code</span><input id="m-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+      <button class="btn pri" type="submit">Valider</button>
+      <button class="btn gh" type="button" data-action="deconnexion">Changer de compte</button>
+    </form>
+
+    <form id="f-inscription-mfa" class="col gap" hidden novalidate>
+      <h1 class="h1">Active la double authentification</h1>
+      <p class="mut">Obligatoire pour agir sur les licences. Scanne ce code avec une application d'authentification (Aegis, 2FAS, Google Authenticator, 1Password…), puis saisis le code affiché.</p>
+      <img id="i-qr" class="qr" alt="Code QR de la double authentification">
+      <p class="mut3">Saisie manuelle : <span id="i-secret" class="mono"></span></p>
+      <label class="champ"><span>Code</span><input id="i-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+      <button class="btn pri" type="submit">Activer</button>
+      <button class="btn gh" type="button" data-action="deconnexion">Annuler</button>
+    </form>
+
+    <p id="auth-msg" class="msg" role="alert" hidden></p>
+  </section>
+</main>
+
+<!-- Console -->
+<div id="ecran-console" class="win" hidden>
+  <aside class="side">
+    <div class="marque"><span class="logo" aria-hidden="true"></span><b>Unlag</b><em>Console</em></div>
+    <nav class="nav" aria-label="Sections">
+      <a class="it" href="#tableau" data-vue="tableau"><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg></span><span class="tx">Tableau de bord</span></a>
+      <a class="it" href="#licences" data-vue="licences"><span class="tl"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span><span class="tx">Licences</span></a>
+      <a class="it" href="#anomalies" data-vue="anomalies"><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg></span><span class="tx">Anomalies</span><span class="n" id="nb-anomalies"></span></a>
+      <a class="it" href="#taches" data-vue="taches"><span class="tl"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tx">Tâches planifiées</span></a>
+      <a class="it" href="#journal" data-vue="journal"><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span class="tx">Journal du staff</span></a>
+    </nav>
+    <div class="user">
+      <div class="col"><b id="u-email"></b><em id="u-role"></em></div>
+      <button class="rb" type="button" data-action="deconnexion" title="Se déconnecter" aria-label="Se déconnecter"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
+    </div>
+  </aside>
+  <main id="contenu" class="ct" tabindex="-1"></main>
+</div>
+
+<!-- Fenêtre de confirmation -->
+<div id="modale" class="scrim" hidden>
+  <form id="f-modale" class="c dlg col gap" novalidate>
+    <h2 class="h2" id="mod-titre"></h2>
+    <p class="mut" id="mod-texte"></p>
+    <label class="champ" id="mod-champ-motif"><span>Motif (écrit au journal)</span><textarea id="mod-motif" rows="3" maxlength="500"></textarea></label>
+    <label class="case" id="mod-champ-forcer" hidden><input type="checkbox" id="mod-forcer"> <span>Accorder une seconde exception (administrateur)</span></label>
+    <p id="mod-msg" class="msg" role="alert" hidden></p>
+    <div class="row fin">
+      <button class="btn sec" type="button" data-action="fermer-modale">Annuler</button>
+      <button class="btn pri" type="submit" id="mod-ok">Confirmer</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
